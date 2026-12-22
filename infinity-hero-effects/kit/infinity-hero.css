@@ -1,0 +1,13 @@
+.ihe-hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;background:#ded7cc;color:#171512}
+.ihe-layer{position:absolute;inset:-5%;pointer-events:none}
+.ihe-ui{position:absolute;inset:0;z-index:20;pointer-events:none}
+.ihe-ui a,.ihe-ui button{pointer-events:auto}
+.ihe-backdrop{z-index:0}.ihe-clouds{z-index:2}.ihe-rays{z-index:3}.ihe-words{z-index:4}
+.ihe-subject{z-index:6}.ihe-glass{z-index:8}.ihe-brush{z-index:9}
+.ihe-words{font-size:clamp(4rem,15vw,14rem);font-weight:800;letter-spacing:-.08em;white-space:nowrap;color:rgba(20,18,15,.13)}
+.ihe-clouds{overflow:hidden;filter:blur(1px)}
+.ihe-cloud{position:absolute;left:var(--cloud-x);top:var(--cloud-y);width:24vw;height:7vw;min-width:130px;min-height:38px;border-radius:50%;background:rgba(255,255,255,.58);filter:blur(18px);transform:scale(var(--cloud-scale));animation:ihe-drift var(--cloud-duration) linear infinite alternate}
+@keyframes ihe-drift{from{translate:-5vw 0}to{translate:8vw 1.5vw}}
+.ihe-rays{background:repeating-conic-gradient(from -18deg at var(--ihe-ray-origin),transparent 0deg 5deg,var(--ihe-ray-color) 6deg 8deg,transparent 9deg 15deg);mix-blend-mode:screen;filter:blur(9px);mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.ihe-glass canvas{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.ihe-cloud{animation:none!important}.ihe-layer{scroll-behavior:auto}}
