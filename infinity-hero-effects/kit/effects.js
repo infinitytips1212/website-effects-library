@@ -31,7 +31,7 @@ export function grainGradient(element, { colors = ['#f4eee3','#d8c7ad','#927d68'
   };
   paint();
   const observer = new ResizeObserver(paint); observer.observe(element);
-  return { apply: p => { element.style.opacity = p; canvas.style.opacity = p; }, destroy: () => observer.disconnect() };
+  return { apply: p => { element.style.opacity = 1; canvas.style.opacity = p; }, destroy: () => observer.disconnect() };
 }
 
 export function prismGlass(element, { ribs = 24, tint = 'rgba(255,255,255,.12)' } = {}) {
