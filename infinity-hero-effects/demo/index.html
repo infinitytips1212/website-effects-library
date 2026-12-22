@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinity Hero Effects — Demo</title>
+<link rel="stylesheet" href="../kit/infinity-hero.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#e9e3d9}
+.hero{height:min(820px,100svh);min-height:650px;position:relative;overflow:hidden;background:linear-gradient(125deg,#e9e1d5,#b8c4c4 52%,#657b7d);color:#191b19}
+.backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 22%,#f4ead8 0,transparent 38%),linear-gradient(120deg,#e8dfd1,#8fa4a1);z-index:0}
+.clouds{position:absolute;inset:-10%;z-index:1;pointer-events:none}
+.words{position:absolute;z-index:2;left:4%;top:25%;font-size:clamp(5rem,17vw,15rem);font-weight:850;letter-spacing:-.09em;color:rgba(25,27,25,.14);white-space:nowrap}
+.subject{position:absolute;z-index:5;width:38%;height:72%;right:7%;bottom:-4%;border-radius:48% 48% 8% 8%;background:linear-gradient(145deg,#4c5e5b,#202c2b 65%,#111817);box-shadow:inset 20px 0 45px rgba(255,255,255,.15),0 35px 70px rgba(0,0,0,.2)}
+.subject:before{content:"";position:absolute;width:42%;height:28%;border-radius:50%;background:#b58f72;left:29%;top:8%;box-shadow:0 -18px 0 5px #292522}
+.rays{position:absolute;inset:-10%;z-index:3;pointer-events:none;opacity:0}
+.nav{position:absolute;z-index:10;left:5%;right:5%;top:32px;display:flex;justify-content:space-between;text-transform:uppercase;font-size:12px;letter-spacing:.12em}
+.copy{position:absolute;z-index:10;left:7%;top:38%;max-width:48%}
+.copy h1{font-size:clamp(3rem,7vw,7rem);line-height:.9;letter-spacing:-.07em;margin:0 0 22px}
+.copy p{max-width:380px;line-height:1.6}
+.glass{position:absolute;z-index:7;right:14%;top:18%;width:14%;height:55%;border:1px solid rgba(255,255,255,.45);opacity:0;backdrop-filter:blur(2px)}
+.brush{position:absolute;z-index:8;left:8%;bottom:18%;width:28%;height:12px;background:#5c7169;border-radius:100%;transform:rotate(-8deg);clip-path:inset(0 100% 0 0)}
+@media(max-width:650px){.hero{min-height:680px}.subject{width:55%;height:55%;right:-3%;bottom:0}.copy{top:22%;max-width:82%}.copy h1{font-size:3.6rem}.words{top:44%;font-size:5rem}.glass{right:7%;width:17%;height:38%;top:48%}.brush{bottom:13%}}
+</style>
+</head>
+<body>
+<section class="hero" data-hero-parallax>
+<div class="backdrop"></div><div class="clouds" id="clouds"></div>
+<div class="words" id="words">MAKE IT MATTER</div>
+<div class="rays" id="rays"></div>
+<div class="subject" data-depth=".9" id="subject"></div>
+<div class="glass" id="glass"></div><div class="brush" id="brush"></div>
+<nav class="nav"><strong>INFINITY STUDIO</strong><span>Work&nbsp;&nbsp;&nbsp; About&nbsp;&nbsp;&nbsp; Contact</span></nav>
+<div class="copy"><h1>Ideas<br>in motion.</h1><p>A layered hero experience built with original, lightweight browser effects.</p></div>
+</section>
+<script type="module">
+import { createEffectSequence, waitForPage, mountParallax } from '../kit/infinity-hero.js';
+import { grainGradient, prismGlass, backgroundTypography, brushReveal, proceduralClouds, volumetricRays } from '../kit/effects.js';
+const hero=document.querySelector('.hero');
+const backdrop=hero.querySelector('.backdrop');
+const clouds=proceduralClouds(document.querySelector('#clouds'),{density:4,opacity:.48});
+const words=backgroundTypography(document.querySelector('#words'),'MAKE IT MATTER');
+const glass=prismGlass(document.querySelector('#glass'),{ribs:20});
+const rays=volumetricRays(document.querySelector('#rays'));
+const brush=brushReveal(document.querySelector('#brush'));
+mountParallax([document.querySelector('#subject')],{strength:25,zoom:1.07});
+const grain=grainGradient(backdrop,{colors:['#e8dfd1','#aebbb2','#667c79'],grain:.07});
+const sequence=createEffectSequence([
+{name:'Atmosphere',duration:.9,apply:p=>grain.apply(p)},
+{name:'Clouds',duration:1,apply:p=>clouds.apply(p)},
+{name:'Brand typography',duration:.8,apply:p=>words.apply(p)},
+{name:'Prism panel',duration:.8,apply:p=>glass.apply(p)},
+{name:'Light rays',duration:1,apply:p=>rays.apply(p)},
+{name:'Brush mark',duration:.8,apply:p=>brush.apply(p)}
+]);
+await waitForPage();
+sequence.play({initialDelay:800,gap:350});
+</script>
+</body></html>
