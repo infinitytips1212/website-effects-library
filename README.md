@@ -1,6 +1,6 @@
 # Website Effects Library
 
-A collection of reusable website effects and interface-design resources.
+A collection of reusable website effects, interface-design resources, and curated UI library references.
 
 ## Skills
 
@@ -19,6 +19,16 @@ A practical 20-point UI/UX checklist for typography, spacing, colour, forms, int
 - [Project overview](infinity-design-tips/README.md)
 - [Licence and attribution](infinity-design-tips/LICENSE)
 
+## UI Libraries Directory
+
+A curated index of ten third-party UI libraries, including official links, use cases, selected install commands, and licence notes.
+
+- [Browse the 10 UI libraries](ui-libraries/README.md)
+
+This is a reference directory, not a copy of the third-party libraries' source code. Check each project's current licence before use.
+
 ## Attribution
 
 The Infinity Design Tips skill is an edited and reorganised adaptation of Charles Liu's `charles-design-tips` compilation, which credits Dan Liu and Emil Kowalski for underlying design guidance. See the skill's credits and licence.
+
+Third-party UI libraries listed in the directory remain the property of their respective creators.
