@@ -52,3 +52,7 @@ Each skill has its own `SKILL.md` containing its purpose, workflow, quality chec
 The materials in this directory were newly written for Infinity Tips and are released under the MIT License. See [LICENSE](./LICENSE).
 
 This is an independent implementation, not a copy or mirror of a third-party skills repository. No third-party source files or assets are included here. If third-party materials are added later, their original copyright notices, attribution, and licence conditions must be preserved.
+
+
+## Academic research
+- [Infinity Paper Orchestrator](./infinity-skills-library/research/paper-orchestrator/SKILL.md) — a transparent workflow for literature review, evidence synthesis, paper drafting, citation checks, and submission review.
