@@ -10,45 +10,53 @@ An independently implemented, modular research-to-manuscript workspace. It combi
 - Research workflow with distinct planner, literature analyst, section writer, reviewer, and citation-auditor stages.
 - Optional OpenAI-compatible model via `OPENAI_API_KEY` and `OPENAI_MODEL`.
 - Source-grounded draft structure and bibliography; missing evidence is flagged, not fabricated.
-- Generate simple data figures from CSV and export PNG.
-- Export Markdown, BibTeX, and a self-contained LaTeX manuscript.
+- Export Markdown, BibTeX, and a LaTeX manuscript.
 - Streamlit web UI and command-line interface.
 - Heuristic manuscript quality report and unit tests.
 
-## Quick start
-Python 3.10+ recommended.
+## Setup on macOS
+Open Terminal, then run these commands one by one:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
+cd ~/Downloads
+git clone https://github.com/infinitytips1212/website-effects-library.git
+cd website-effects-library/paper-orchestra
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env             # add OPENAI_API_KEY for AI writing (optional)
+cp .env.example .env
 streamlit run app.py
 ```
 
-CLI:
+Your browser will open the app. If it does not, copy the local address printed in Terminal (usually `http://localhost:8501`) into your browser.
+
+## Enable AI writing (optional)
+1. Open the `.env` file inside the `paper-orchestra` folder.
+2. Add your model provider's API key after `OPENAI_API_KEY=`.
+3. Optionally set `OPENAI_MODEL` and `OPENAI_BASE_URL` for a compatible provider.
+4. Save the file and restart Streamlit.
+
+Without an API key, literature search, PDF extraction, evidence inventory, exports, and quality checks remain available. AI-generated planning, synthesis, drafting, and review require a configured model key. API usage may incur charges from your provider.
+
+## CLI
+Run these commands from inside the `paper-orchestra` folder with the virtual environment activated:
+
 ```bash
 python -m paper_orchestra.cli research "Your research question" --out output
 python -m paper_orchestra.cli export output/project.json --format latex --out output/paper.tex
+python -m paper_orchestra.cli evaluate output/project.json
 ```
 
-Without an AI key, the application still searches literature, extracts PDFs, builds a structured evidence brief, exports files, and runs quality checks. AI drafting uses the configured model only when credentials are present.
+## Important limitations
+- Literature search uses public metadata APIs; provider coverage and availability vary.
+- PDF text extraction does not perform OCR on scanned pages.
+- Citation auditing checks citation-number structure, not whether a source actually supports a claim.
+- Quality scoring is heuristic and is not peer review, plagiarism detection, or proof of scientific validity.
+- LaTeX export is a starting point; review bibliography style and target-venue formatting.
+- Verify every source, quote, statistic, method, and claim against the original publication before relying on or submitting output.
 
 ## Configuration
 - `OPENAI_API_KEY`: optional model key.
 - `OPENAI_BASE_URL`: optional OpenAI-compatible endpoint.
 - `OPENAI_MODEL`: defaults to `gpt-4.1-mini`.
-- `MAX_SOURCES`: maximum retrieved records (default 20).
-
-## Responsible research
-This tool supports research workflows; it does not establish truth or authorship. Verify every source, quote, statistic, and claim against the original publication. Never submit generated text as a substitute for your own scholarly judgement. Respect publisher terms, copyright, privacy, and institutional policies.
-
-## Project structure
-- `paper_orchestra/retrieval.py`: OpenAlex, Crossref, arXiv discovery.
-- `paper_orchestra/documents.py`: PDF extraction and source records.
-- `paper_orchestra/agents.py`: agent roles and model adapter.
-- `paper_orchestra/pipeline.py`: end-to-end workflow.
-- `paper_orchestra/exports.py`: Markdown, BibTeX, LaTeX, figures.
-- `paper_orchestra/evaluation.py`: heuristic quality checks.
-- `app.py`: Streamlit interface.
-- `paper_orchestra/cli.py`: CLI.
+- `MAX_SOURCES`: default 20.

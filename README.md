@@ -1,6 +1,14 @@
 # Website Effects Library
 
-A collection of reusable website effects, interface-design resources, and curated UI library references.
+A collection of reusable website effects, interface-design resources, curated UI library references, and AI research tools.
+
+## Applications
+
+### Infinity Paper Orchestra
+An independently implemented research workflow application with literature discovery, PDF extraction, multi-role AI assistance, manuscript drafting, citation structure checks, quality heuristics, LaTeX/BibTeX/Markdown export, Streamlit UI, and CLI.
+
+- [Open Infinity Paper Orchestra](paper-orchestra/README.md)
+- [Application source code](paper-orchestra/)
 
 ## Skills
 
