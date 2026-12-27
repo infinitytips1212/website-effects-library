@@ -12,4 +12,4 @@ def test_bibtex_contains_doi():
 
 def test_latex_document_shell():
     text=latex({"title":"Test","manuscript":"# Heading\n\nBody","sources":[]})
-    assert r"\\begin{document}" in text and "Heading" in text
+    assert r"\begin{document}" in text and "Heading" in text
