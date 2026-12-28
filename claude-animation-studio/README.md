@@ -1,54 +1,71 @@
-# Infinity Tips — Claude Animation Studio
+# Claude Animation Studio — Original Skills Collection
 
-Seven independently authored Claude Code skills for building interactive browser-based visuals. These are original workflows and implementation specifications, not copies or ports of third-party repositories.
+This folder contains two clearly separated parts:
 
-## Skills
+- **Original skill references:** the six upstream GitHub projects are included as Git submodules. Their source, names, commit history, licences, and authorship remain with their respective maintainers.
+- **Infinity Tips skill guides:** the separately authored guides in the sibling folders are independent material and are not the upstream originals.
 
-| Skill | Purpose |
-|---|---|
-| `machine-explorer` | Interactive, explorable mechanical assemblies |
-| `isometric-explainer` | Isometric educational objects and process explainers |
-| `factory-simulator` | Animated production lines with computed throughput |
-| `statechart-illustrator` | Hand-drawn-style charts and interactive state machines |
-| `diagram-motion` | Animated system diagrams and exploded views |
-| `science-figure-lab` | Evidence-linked scientific and educational figures |
-| `physics-showcase` | Browser-based machine demonstrations with transparent physics assumptions |
+## Original projects
 
-## Installation
+| Original skill | Maintainer | Upstream repository | Licence |
+|---|---|---|---|
+| teardown | elvarofficial | https://github.com/elvarofficial/teardown | MIT |
+| anatomy | wheresryan22 | https://github.com/wheresryan22/anatomy | MIT |
+| factory-skill | AirsupHQ | https://github.com/AirsupHQ/factory-skill | MIT |
+| SeeCode | Aryanutkarsh | https://github.com/Aryanutkarsh/SeeCode | MIT |
+| anima | Garinmckayl | https://github.com/Garinmckayl/anima | MIT |
+| machine-skill | AirsupHQ | https://github.com/AirsupHQ/machine-skill | MIT |
+| TinyCharts (free skill) | April Zhu | https://april-zhu.com/tinycharts | Personal, non-commercial use only |
 
-Copy the desired skill folder into your project's `.claude/skills/` directory, or install this repository as a local skill source using the workflow supported by your Claude Code version.
+The six GitHub projects are MIT-licensed according to their upstream repositories. Their original LICENSE files are retained inside each submodule. Read each licence before modifying, redistributing, or using the code in a commercial product.
 
-Example:
+### TinyCharts terms
+
+TinyCharts is not a GitHub repository and is **not vendored or redistributed here**. The free skill is limited to personal, non-commercial use. Obtain it directly from the creator's website and review the current terms. The paid Pro version has separate commercial-use terms.
+
+Free install command (run in Terminal):
 ```bash
-mkdir -p .claude/skills
-cp -R claude-animation-studio/machine-explorer .claude/skills/
+mkdir -p ~/.claude/skills
+curl -fsSL https://april-zhu.com/tinycharts/tinycharts.tar.gz | tar -xz -C ~/.claude/skills
 ```
 
-Restart or reload Claude Code skills if needed, then invoke the skill by name or describe the task.
+## Clone this collection
 
-## Requirements
+Clone the parent repository and initialise the six Git submodules:
 
-- Claude Code with filesystem and terminal access.
-- Node.js 20+ recommended for browser tooling.
-- A modern browser with WebGL2 for 3D scenes.
-- Optional: Playwright for browser validation and screenshots.
+```bash
+git clone https://github.com/infinitytips1212/website-effects-library.git
+cd website-effects-library
+git submodule update --init --recursive
+```
 
-Each skill defines its own dependency requirements. Do not install dependencies unless the generated project needs them.
+The upstream projects will appear under `claude-animation-studio/originals/`.
 
-## Working principles
+To update them to the upstream revisions recorded by this collection:
 
-- Generate original code and assets for each project.
-- Prefer a self-contained HTML/CSS/JavaScript deliverable when practical.
-- Use real calculations for interactive readouts; never present decorative values as measured data.
-- Label assumptions, approximations, and simulated behavior.
-- Validate controls, responsive layout, and browser-console errors.
-- Do not copy third-party code, artwork, prompts, documentation, or proprietary templates.
-- Check dependency and asset licences before adding them to a project.
+```bash
+git submodule update --remote --merge
+```
 
-## Typical output
+## Direct installation from upstream
 
-A project folder containing an `index.html`, local CSS/JS modules where appropriate, a short README, and a validation checklist.
+You can also install the original skills directly with their maintainers' recommended commands:
 
-## Licence
+```bash
+npx skills add elvarofficial/teardown -g -a claude-code
+npx skills add wheresryan22/anatomy -g -a claude-code
+npx skills add AirsupHQ/factory-skill -g -a claude-code
+npx skills add Aryanutkarsh/seecode -g
+npx skills add Garinmckayl/anima -g -a claude-code
+npx skills add AirsupHQ/machine-skill -g -a claude-code
+```
 
-Original skill instructions in this directory are provided under the MIT License. This licence does not apply to third-party dependencies or assets that a generated project may use.
+TinyCharts has its own installation instructions above.
+
+## Attribution
+
+These projects are created and maintained by their respective upstream authors. Infinity Tips is providing a curated index and Git-submodule references; it does not claim authorship of the upstream software. Please preserve all copyright, licence, and attribution notices when using or redistributing upstream materials.
+
+## Existing Infinity Tips guides
+
+The sibling folders `machine-explorer`, `isometric-explainer`, `factory-simulator`, `statechart-illustrator`, `diagram-motion`, `science-figure-lab`, and `physics-showcase` remain separately authored Infinity Tips guides. They are not substitutes for the upstream repositories.

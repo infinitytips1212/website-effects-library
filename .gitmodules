@@ -1,0 +1,18 @@
+[submodule "claude-animation-studio/originals/teardown"]
+	path = claude-animation-studio/originals/teardown
+	url = https://github.com/elvarofficial/teardown.git
+[submodule "claude-animation-studio/originals/anatomy"]
+	path = claude-animation-studio/originals/anatomy
+	url = https://github.com/wheresryan22/anatomy.git
+[submodule "claude-animation-studio/originals/factory-skill"]
+	path = claude-animation-studio/originals/factory-skill
+	url = https://github.com/AirsupHQ/factory-skill.git
+[submodule "claude-animation-studio/originals/seecode"]
+	path = claude-animation-studio/originals/seecode
+	url = https://github.com/Aryanutkarsh/SeeCode.git
+[submodule "claude-animation-studio/originals/anima"]
+	path = claude-animation-studio/originals/anima
+	url = https://github.com/Garinmckayl/anima.git
+[submodule "claude-animation-studio/originals/machine-skill"]
+	path = claude-animation-studio/originals/machine-skill
+	url = https://github.com/AirsupHQ/machine-skill.git
